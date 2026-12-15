@@ -1,4 +1,4 @@
-Cámara GPS ZUMA — aplicación instalable, versión 1.0
+Cámara GPS ZUMA — aplicación instalable, versión 2.0
 CORPORACIÓN ZUMA INGENIEROS S.A.C.
 
 QUÉ HACE
@@ -14,7 +14,7 @@ Además graba las coordenadas dentro del archivo (EXIF), para que Google Fotos,
 Google Earth y otros programas ubiquen la foto.
 
 GALERÍA Y EXPORTACIONES
-- Panel fotográfico en PDF (A4, 2 o 4 fotos por hoja, con leyenda y datos de la obra)
+- Panel fotográfico en PDF o en Word (A4, 2 o 4 fotos por hoja, con leyenda y datos de la obra)
 - Google Earth (KMZ): cada foto en su punto, con la imagen
 - Excel (.xlsx): fecha, descripción, coordenadas geográficas y UTM, altitud, precisión
 - Puntos para AutoCAD Civil 3D (CSV en formato PNEZD)
@@ -22,8 +22,25 @@ GALERÍA Y EXPORTACIONES
 - «Importar»: estampa fotos que ya están en el teléfono (usa el GPS que traiga la foto)
 - «Editar»: corrige la descripción, el lugar o el número y vuelve a estampar la foto
 
+DESCRIPCIONES RÁPIDAS (versión 2.0)
+- Partidas frecuentes: un toque y solo complete el elemento (ej. «Vaciado de concreto» + «zapata Z-3»)
+- Dictado por voz (necesita internet y permiso del micrófono)
+
+TOPOGRAFÍA (versión 2.0) — botón «Topografía» debajo del visor
+- Puntos: tomados con GPS y promediados (una lectura por segundo; se recomiendan 15 o más),
+  escritos con sus coordenadas, o importados de un CSV de Civil 3D (PNEZD o PENZD)
+- Plano: puntos, mediciones y su posición sobre imagen satelital, con escala y norte
+- Medir: longitudes y áreas (m², ha, perímetro, lados con rumbo) recorriendo los vértices
+- Replantear: flecha, distancia y «camine X m al norte y Y m al este» hacia un punto de diseño
+- Herramientas: distancia/azimut/pendiente entre dos puntos, conversor geográficas ↔ UTM,
+  nivel y plomada con los sensores, y altura de un objeto con la cámara (clinómetro)
+- Exportar: Civil 3D (CSV PNEZD), AutoCAD (DXF), Excel y Google Earth (KML)
+PRECISIÓN: el GPS del celular da de 2 a 5 m. Sirve para ubicar, estimar áreas y metrados y
+orientarse; para trazo de obra confirme con estación total, GPS diferencial o wincha.
+Las distancias y áreas se calculan en el plano UTM WGS84.
+
 DÓNDE QUEDAN LAS FOTOS
-Se guardan dentro de la aplicación, solo en ese teléfono. Con «Descargar cada foto al
+Las fotos y los puntos se guardan dentro de la aplicación, solo en ese teléfono. Con «Descargar cada foto al
 teléfono» activado (viene así en Android), cada foto también queda en Descargas y en la
 galería. Exporte o descargue sus fotos con regularidad: si borra los datos del navegador
 o desinstala la app, las fotos guardadas solo dentro de ella se pierden.
