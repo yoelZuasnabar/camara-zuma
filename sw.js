@@ -1,0 +1,12 @@
+/* Cámara GPS ZUMA — uso sin conexión. Caché propia: no toca las de otras aplicaciones del mismo sitio. */
+const PRE='zuma-camara-',CACHE=PRE+'1.0.0-35e6372c',CORE=["./", "./index.html", "./manifest.webmanifest", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-96.png", "./icons/maskable-192.png", "./icons/maskable-512.png", "./fonts/ibm-plex-mono-latin-500-normal.woff2", "./fonts/ibm-plex-mono-latin-600-normal.woff2", "./fonts/ibm-plex-sans-latin-400-normal.woff2", "./fonts/ibm-plex-sans-latin-500-normal.woff2", "./fonts/ibm-plex-sans-latin-600-normal.woff2", "./fonts/sora-latin-600-normal.woff2", "./fonts/sora-latin-700-normal.woff2", "./lib/jspdf.umd.min.js", "./lib/jszip.min.js", "./lib/piexif.min.js"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(PRE)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const net=(req,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('sin respuesta')),ms);fetch(req).then(r=>{clearTimeout(t);ok(r)},e=>{clearTimeout(t);no(e)})});
+const BASE=new URL('./',self.location).pathname;
+self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;
+ const url=new URL(req.url);if(url.origin!==self.location.origin||!url.pathname.startsWith(BASE))return; // mapas, altitud y lugar van directo a internet
+ if(req.mode==='navigate'){ // la página: primero la red (versión más reciente); sin conexión, la copia guardada
+  e.respondWith(net(req,4000).then(r=>{if(r&&r.ok){const c=r.clone();caches.open(CACHE).then(k=>k.put('./index.html',c))}return r})
+   .catch(()=>caches.open(CACHE).then(k=>k.match('./index.html')).then(r=>r||new Response('Sin conexión',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}}))));return}
+ e.respondWith(caches.open(CACHE).then(k=>k.match(req,{ignoreSearch:true}).then(r=>r||fetch(req).then(n=>{if(n&&n.ok)k.put(req,n.clone());return n}))))});

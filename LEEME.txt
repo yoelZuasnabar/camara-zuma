@@ -1,0 +1,56 @@
+Cámara GPS ZUMA — aplicación instalable, versión 1.0
+CORPORACIÓN ZUMA INGENIEROS S.A.C.
+
+QUÉ HACE
+Cámara de obra que estampa en cada foto:
+- Nombre del proyecto, número correlativo y descripción de la toma
+- Lugar (automático con internet, o fijo por proyecto)
+- Latitud y longitud (decimales o grados-minutos-segundos)
+- Coordenadas UTM WGS84 con su zona (automática o fija: 17, 18 o 19)
+- Altitud (msnm del modelo de terreno con internet; altitud GPS sin internet)
+- Precisión del GPS, rumbo de la cámara, fecha, hora y zona horaria
+- Responsable, logo ZUMA (o un logo propio) y mini mapa satelital
+Además graba las coordenadas dentro del archivo (EXIF), para que Google Fotos,
+Google Earth y otros programas ubiquen la foto.
+
+GALERÍA Y EXPORTACIONES
+- Panel fotográfico en PDF (A4, 2 o 4 fotos por hoja, con leyenda y datos de la obra)
+- Google Earth (KMZ): cada foto en su punto, con la imagen
+- Excel (.xlsx): fecha, descripción, coordenadas geográficas y UTM, altitud, precisión
+- Puntos para AutoCAD Civil 3D (CSV en formato PNEZD)
+- ZIP con las fotos, o compartir por WhatsApp, Drive o correo
+- «Importar»: estampa fotos que ya están en el teléfono (usa el GPS que traiga la foto)
+- «Editar»: corrige la descripción, el lugar o el número y vuelve a estampar la foto
+
+DÓNDE QUEDAN LAS FOTOS
+Se guardan dentro de la aplicación, solo en ese teléfono. Con «Descargar cada foto al
+teléfono» activado (viene así en Android), cada foto también queda en Descargas y en la
+galería. Exporte o descargue sus fotos con regularidad: si borra los datos del navegador
+o desinstala la app, las fotos guardadas solo dentro de ella se pierden.
+
+CÓMO PUBLICARLA
+Los navegadores solo dejan usar la cámara y el GPS en páginas servidas por https.
+Suba TODO el contenido de esta carpeta (sin cambiar nombres ni estructura) a un
+repositorio propio de GitHub con GitHub Pages activado (rama main, carpeta raíz), por
+ejemplo «camara-zuma», y abra la dirección: https://yoelzuasnabar.github.io/camara-zuma/
+
+CÓMO INSTALARLA
+- Android (Chrome): menú ⋮ → Instalar aplicación.
+- iPhone y iPad (Safari): Compartir → Añadir a pantalla de inicio.
+- Computadora (Chrome o Edge): ícono de instalar en la barra de direcciones.
+La primera vez pedirá permiso para la cámara y la ubicación: acepte los dos.
+Después de abrirla una vez con internet, funciona sin conexión (el GPS no usa internet;
+solo el mini mapa, la altitud del terreno y el nombre del lugar lo necesitan).
+
+CONSEJOS EN OBRA
+- Espere a que el indicador de GPS esté en verde (±10 m o menos) antes de disparar.
+- Si la obra está cerca del límite de zonas UTM (meridianos 78° y 72° oeste), fije la
+  zona en el proyecto para que todas las fotos usen la misma.
+- En iPhone, para fotos con la máxima resolución, use Ajustes → Captura → «Cámara del
+  teléfono».
+
+ARCHIVOS
+index.html            la aplicación
+manifest.webmanifest  nombre, colores e íconos de instalación
+sw.js                 uso sin conexión y actualización de versiones
+icons/  fonts/  lib/  (jsPDF, JSZip y piexifjs con sus licencias)
